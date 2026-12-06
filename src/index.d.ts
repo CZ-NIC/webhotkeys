@@ -42,6 +42,10 @@ export interface WebHotkeysOptions {
     actionAttribute?: string
     /** Selector or predicate. While it matches the focused element, no hotkey fires at all. */
     ignore?: string | ((this: WebHotkeys, active: HTMLElement | null, event: KeyboardEvent) => boolean) | null
+    /** Selector of the modal windows. While one is visible, only the hotkeys within it fire (their element
+     *  or scope lies within); other keys go to the modal natively. `null` turns it off.
+     *  @default "dialog:modal, [aria-modal=true]" */
+    modal?: string | null
     /** Milliseconds a key sequence ("g i") may be spread over. Also the pause committing a recorded sequence. */
     sequenceTimeout?: number
     /** Let the user rebind the combinations right in the F1 dialog. A string is the localStorage key
@@ -183,6 +187,13 @@ export declare class WebHotkeys {
     /** 2D keyboard navigation over a table (rows × cells within a row). Every call returns its own
      *  independent instance, so several tables can coexist on one page. */
     grid(rowQuery: string, cellQuery: string, options?: GridOptions): HotkeyGrid
+
+    /** Silence every hotkey until the returned `release` is called, keeping their enabled state and order.
+     *  The calls nest: the hotkeys come back with the last pending release. `except` keeps working:
+     *  group names (resolved at the keystroke time), groups or single hotkeys. */
+    suspend(except?: string | HotkeyGroup | Hotkey | Array<string | HotkeyGroup | Hotkey> | null): () => void
+    /** Some `suspend()` has not been released yet. */
+    readonly suspended: boolean
 
     /** Manually fire a combination or a whole sequence. */
     simulate(hotkey: Key | KeyEvent): boolean | undefined

@@ -16,6 +16,8 @@
  * @property {string} [actionAttribute='data-hotkey-action']  Attribute name to override what happens with the element ('click', 'focus', 'toggle', 'none'). Without it a text field is focused, a button/checkbox/radio clicked and a DETAILS toggled. @see defaultAction
  * @property {boolean} [inHidden=false] Let a hotkey fire even when its linked element is hidden. The default skips it, so a hidden panel does not swallow the combination; set it when the elements are mere affordances of the hotkeys (a fading toolbar). Overridable per hotkey. @see Hotkey.allowHidden
  * @property {?string|?function} [ignore=null]  Selector or callback(activeElement, event). When it matches, no hotkey is triggered at all.
+ * @property {?string} [modal='dialog:modal, [aria-modal=true]']  Selector of the modal windows. While one of them is visible, only the hotkeys
+ *  inside it fire (its element, or its scope, lies within the modal); the other keys go to the modal natively. Null turns the modal mode off.
  * @property {number} [sequenceTimeout=1000]  Milliseconds a key sequence ('g i') may be spread over. Also how long the F1 dialog waits before committing a recorded sequence.
  * @property {boolean|string} [remap=true]  The F1 dialog lets the user click a combination and press their own. A string is used as the localStorage key (true means 'webhotkeys.remap'), false turns the editing off.
  * @property {?function} [onRemap]  Called with the remapping object whenever the user changes a combination. Handy to store the layout on the server. @see remapping
@@ -27,7 +29,7 @@ const WebHotkeysDefaults = {
     replaceAccesskeys: true, helpKey: "F1", help: "dialog", hintKey: "F2",
     attribute: "data-hotkey", groupAttribute: "data-hotkey-group", actionAttribute: "data-hotkey-action",
     observe: true, onToggle: null, onTrigger: null, onMiss: null, hint: "title",
-    ignore: null, sequenceTimeout: 1000, mac: null, warnConflicts: false, inHidden: false,
+    ignore: null, modal: "dialog:modal, [aria-modal=true]", sequenceTimeout: 1000, mac: null, warnConflicts: false, inHidden: false,
     remap: true, onRemap: null
 }
 
@@ -58,12 +60,34 @@ const FORM_TAGS = ["INPUT", "SELECT", "TEXTAREA"]
 /** Input types that are not a text field - they never eat a letter key, so the text guard must not stand back for them. */
 const NON_TEXT_INPUT_TYPES = ["checkbox", "radio", "submit", "button", "reset", "image", "file", "range", "color"]
 /**
- * Keys that a control which is no text field still handles itself. A range moves its thumb with
- * Left/Right/Home/End, so these must not trigger a hotkey (ex: a grid stepping to the next cell).
- * Up/Down stay free on purpose: a horizontal slider is reached for along its own axis, and in a
- * grid the vertical arrows are what gets the user out of the cell again.
+ * Keys that a focused control which is no text field still handles itself (without Ctrl, Alt, Meta).
+ *
+ * A range moves its thumb with Left/Right/Home/End, so these must not trigger a hotkey (ex: a grid
+ * stepping to the next cell). Up/Down stay free on purpose: a horizontal slider is reached for along
+ * its own axis, and in a grid the vertical arrows are what gets the user out of the cell again.
+ *
+ * Enter and Space press a focused button, Enter follows a focused link (Space on a link merely scrolls
+ * the page, so it stays a hotkey), Space ticks a checkbox or a radio (Enter does nothing there).
+ * Only a hotkey with `inInput` takes the key over from the control.
+ * @param {?HTMLElement} el The focused element.
+ * @returns {?string[]} The `event.key` values the control keeps.
  */
-const CONTROL_KEYS = { range: ["ArrowLeft", "ArrowRight", "Home", "End"] }
+const controlKeys = el => {
+    const type = el?.tagName === "INPUT" && el.type
+    if (type === "range") {
+        return ["ArrowLeft", "ArrowRight", "Home", "End"]
+    }
+    if (el?.tagName === "BUTTON" || el?.tagName === "SUMMARY" || ["button", "submit", "reset"].includes(type)) {
+        return ["Enter", " "]
+    }
+    if (type === "checkbox" || type === "radio") {
+        return [" "]
+    }
+    if (el?.tagName === "A" && el.href) {
+        return ["Enter"]
+    }
+    return null
+}
 /** Input types a hotkey should activate instead of merely focusing (a range or a color still wants the focus - the arrows adjust it). */
 const CLICKABLE_INPUT_TYPES = ["checkbox", "radio", "submit", "button", "reset", "image", "file"]
 /** Is the element a text field, ie. would a letter key land in it? (A SELECT counts - letters do its typeahead.) */
@@ -489,6 +513,10 @@ class WebHotkeys {
         this._recording = null
         /** @type {_List[]} Every `list()` instance, so `destroy()` can detach their typeahead listeners too. */
         this._lists = []
+        /** @type {Array[]} One entry per pending `suspend()`: what that call lets through. */
+        this._suspensions = []
+        /** @type {?{event: KeyEvent, field: HTMLElement}} Escape the capture phase left to a text field. @see _fallback */
+        this._yielded = null
 
         // Object.create(null) (not {}) because the group name is an arbitrary string coming from
         // [data-hotkey-group] in the DOM. A group named e.g. "constructor" or "__proto__" would otherwise
@@ -569,6 +597,11 @@ class WebHotkeys {
         //
         this._listener = e => this._trigger(e)
         document.addEventListener("keydown", this._listener, true)
+        // Bubble phase on the window, so that it runs after the page's own bubble handlers on the document.
+        this._fallbackListener = e => this._fallback(e)
+        if (typeof window !== "undefined") {
+            window.addEventListener?.("keydown", this._fallbackListener)
+        }
         return this
     }
 
@@ -588,6 +621,9 @@ class WebHotkeys {
      */
     destroy() {
         document.removeEventListener("keydown", this._listener, true)
+        if (typeof window !== "undefined") {
+            window.removeEventListener?.("keydown", this._fallbackListener)
+        }
         this._observer?.disconnect()
         this._recording?.()
         this._hideHelp()
@@ -599,6 +635,8 @@ class WebHotkeys {
         this._groups = Object.create(null)
         this._dom = new WeakMap()
         this._buffer = []
+        this._suspensions = []
+        this._yielded = null
         this._settleDeferred(false)
         this._style?.remove?.()
         this._style = this._sheet = undefined
@@ -627,6 +665,80 @@ class WebHotkeys {
             el = el.shadowRoot.activeElement
         }
         return el || null
+    }
+
+    /**
+     * Silence every hotkey until the returned `release` is called, ex. while the application shows
+     * a modal of its own. Nothing is disabled meanwhile, so the hotkeys keep their enabled state
+     * (whatever got enabled or disabled meanwhile stays so) and their order of priority.
+     * The calls nest: the hotkeys come back with the last pending `release()`.
+     * @param {?(string|HotkeyGroup|Hotkey|Array<string|HotkeyGroup|Hotkey>)} except Groups (their names or
+     *  the objects) or single hotkeys that keep working. A group name is resolved at the keystroke time,
+     *  so the group may be populated later.
+     * @returns {function} release. Calling it again does nothing.
+     * @example const release = wh.suspend("Dialog"); ...; release()
+     */
+    suspend(except = null) {
+        const entry = !except ? [] : (Array.isArray(except) && !(except instanceof HotkeyGroup) ? except : [except])
+        this._suspensions.push(entry)
+        return () => {
+            const index = this._suspensions.indexOf(entry)
+            if (index > -1) {
+                this._suspensions.splice(index, 1)
+            }
+        }
+    }
+
+    /** @returns {boolean} Some `suspend()` has not been released yet. */
+    get suspended() {
+        return this._suspensions.length > 0
+    }
+
+    /**
+     * The modal window on top, if any is visible. @see WebHotkeysDefaults.modal
+     * @returns {?HTMLElement}
+     */
+    _modal() {
+        const { modal } = this.options
+        if (!modal || typeof document === "undefined") {
+            return null
+        }
+        try {
+            return Array.from(document.querySelectorAll(modal)).filter(isVisible).pop() || null
+        } catch (e) { // a selector the browser does not understand
+            return null
+        }
+    }
+
+    /**
+     * May the hotkey fire now, considering `suspend()` and the modal mode?
+     * A hotkey belongs to the modal when its element lies within, or its scope does
+     * (a function scope cannot tell, so it counts when the focus is within the modal).
+     * @param {Hotkey} hotkey
+     * @param {?HTMLElement} active
+     * @param {?HTMLElement} modal
+     * @returns {boolean}
+     */
+    _admits(hotkey, active, modal) {
+        if (!this._suspensions.every(except => except.some(item => item === hotkey
+            || (isString(item) ? this._groups[item] : item)?.includes?.(hotkey)))) {
+            return false
+        }
+        if (!modal) {
+            return true
+        }
+        const { element, scope } = hotkey
+        if (element) {
+            return modal.contains(element)
+        }
+        if (!scope) {
+            return false
+        }
+        if (isString(scope)) {
+            const within = active?.closest?.(scope)
+            return !!within && modal.contains(within)
+        }
+        return modal.contains(typeof scope === "function" ? active : scope)
     }
 
     /**
@@ -1025,32 +1137,38 @@ class WebHotkeys {
     }
 
     /**
-     * Is the user typing right now? Then a plain letter or a caret movement is none of our business.
+     * Does the focused element own the keystroke? The user typing makes a plain letter or a caret
+     * movement none of our business, a focused control keeps the keys it handles itself.
+     * Only the hotkeys with `inInput` fire then. @see controlKeys
      * @param {KeyEvent} e
      * @param {?HTMLElement} active
      * @returns {boolean}
      */
     _isTextContext(e, active) {
-        const controlKeys = active?.tagName === "INPUT" && CONTROL_KEYS[active.type]
-        if (controlKeys) {
-            return !e.altKey && !e.metaKey && !e.ctrlKey && controlKeys.includes(e.key)
+        if (!e.altKey && !e.metaKey && !e.ctrlKey && controlKeys(active)?.includes(e.key)) {
+            return true
         }
         return !e.altKey
             && !e.metaKey
-            && (// this is a mere letter (not Escape, F1... which anticipate a hotkey)
+            && (// this is a mere letter (not F1... which anticipates a hotkey)
                 e.key?.length === 1
                 // or a text editing keys that can take use of Ctrl (Left and Ctrl+Left is text editing)
                 || ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Delete", "Backspace"].includes(e.key)
-                // or a text editing key that cannot take use of Ctrl (Enter is text editing, Ctrl+Enter is not)
-                || ["Tab", "Enter"].includes(e.key) && !e.ctrlKey
+                // or a text editing key that cannot take use of Ctrl (Enter is text editing, Ctrl+Enter is not).
+                // Escape belongs to the field first (a palette closing, an inline editor cancelling);
+                // the hotkey gets it afterwards, unless the field used it. @see _fallback
+                || ["Tab", "Enter", "Escape"].includes(e.key) && !e.ctrlKey
             )
             // We are in a text editing context. Either a form tag like INPUT or within an editable element.
             && !!active
-            && (isTextInput(active) || active.contentEditable === "true")
+            && isEditable(active)
     }
 
     /**
-     * Hotkeys possibly matching the keystroke, the most recently grabbed first.
+     * Hotkeys possibly matching the keystroke, in the order they are tried:
+     * the longer sequence first ('g i' beats 'i'), then a hotkey matched directly before one reached
+     * through the numpad fallback, then a hotkey having a scope before a scope-less one (the more
+     * specific wins, whatever the order of grabbing), and then the most recently grabbed (or enabled) first.
      *
      * First check whether a `code` hotkey was defined (`Alt+Digit1`).
      * If not, try its `key` property (`Alt+1` (EN) or `Alt++` (CZ)).
@@ -1073,13 +1191,21 @@ class WebHotkeys {
             states.push((oneChar && /[A-Z]/.test(e.key) ? e.key.toLowerCase() : e.key)
                 + Hotkey.mod_state(e, oneChar && !/[A-Za-z]/.test(e.key)))
         }
+        if (states[0] === states[1]) { // a named key, its `key` equals its `code` ('Escape'): try the bucket once
+            states.pop()
+        }
+        const direct = states.length
         if (CODE_ALIASES[e.code]) { // shadow combination, tried only when nothing else matched
             states.push(CODE_ALIASES[e.code] + Hotkey.mod_state(e))
         }
-        return states.flatMap(state => this._hotkeys[state]?.filter(hotkey => hotkey.enabled) || [])
-            // A sequence is more specific than a plain hotkey of the same last key ('g i' beats 'i').
-            // The sort is stable, so hotkeys of the same length keep the most-recently-grabbed-first order.
-            .sort((a, b) => b.sequence.length - a.sequence.length)
+        return states.flatMap((state, i) => (this._hotkeys[state] || [])
+            .filter(hotkey => hotkey.enabled)
+            .map(hotkey => ({ hotkey, alias: i >= direct })))
+            // The sort is stable, so the ties keep the most-recently-grabbed-first order of the registry.
+            .sort((a, b) => (b.hotkey.sequence.length - a.hotkey.sequence.length)
+                || (a.alias - b.alias)
+                || (!!b.hotkey.scope - !!a.hotkey.scope))
+            .map(({ hotkey }) => hotkey)
     }
 
     /**
@@ -1106,9 +1232,13 @@ class WebHotkeys {
         return true
     }
 
-    /** @returns {boolean} The buffer is a beginning of some sequence – swallow the key and wait for the rest. */
-    _pendingSequence(now) {
-        return this.getHotkeys().some(hotkey => hotkey.sequence.length > this._buffer.length
+    /**
+     * @param {number} now
+     * @param {function(Hotkey): boolean} admits
+     * @returns {boolean} The buffer is a beginning of some sequence – swallow the key and wait for the rest.
+     */
+    _pendingSequence(now, admits) {
+        return this.getHotkeys().some(hotkey => admits(hotkey) && hotkey.sequence.length > this._buffer.length
             && this._buffer.every((entry, i) => now - entry.time <= this.options.sequenceTimeout
                 && Hotkey.match(hotkey.sequence[i], entry.event)))
     }
@@ -1116,11 +1246,12 @@ class WebHotkeys {
     /**
      * @param {KeyEvent} e The keystroke under consideration - not pushed into `_buffer` yet.
      * @param {number} now
+     * @param {function(Hotkey): boolean} admits
      * @returns {boolean} Would `_buffer` plus `e` still be a live prefix of some longer registered sequence?
      *  (Ex: a plain 'g' hotkey next to a grabbed 'g i' sequence - 'g' alone must not fire it right away.)
      */
-    _matchesPrefix(e, now) {
-        return this.getHotkeys().some(hotkey => hotkey.sequence.length > this._buffer.length + 1
+    _matchesPrefix(e, now, admits) {
+        return this.getHotkeys().some(hotkey => admits(hotkey) && hotkey.sequence.length > this._buffer.length + 1
             && this._buffer.every((entry, i) => now - entry.time <= this.options.sequenceTimeout
                 && Hotkey.match(hotkey.sequence[i], entry.event))
             && Hotkey.match(hotkey.sequence[this._buffer.length], e))
@@ -1163,15 +1294,19 @@ class WebHotkeys {
      * deferred plain hotkey (see `_deferPlainHotkey`) may run well after its keystroke happened.
      * @param {Hotkey} hotkey
      * @param {KeyEvent} e
+     * @param {?HTMLElement} modal The modal on top, @see _modal. (Looked up when not given.)
      * @returns {boolean} Whether the hotkey fired. False lets the caller try the next candidate.
      */
-    _fireHotkey(hotkey, e) {
+    _fireHotkey(hotkey, e, modal = this._modal()) {
         const { action, element, scope } = hotkey
         const active = this.activeElement()
+        if (!this._admits(hotkey, active, modal)) {
+            return false // suspended, or outside the modal on top
+        }
         // check we are in an allowed scope (the focused element has hotkey.scope for the ancestor)
         if (scope && !( // The scope is either a selector or a function or an HTMLElement
             isString(scope) ? active?.closest?.(scope)
-                : (scope instanceof Function ? scope.call(this, active, e)
+                : (typeof scope === "function" ? scope.call(this, active, e)
                     : scope.contains?.(active)))) {
             return false // not allowed scope
         }
@@ -1201,7 +1336,7 @@ class WebHotkeys {
     }
 
     /**
-     *
+     * The keydown listener, capture phase.
      * @param {KeyEvent} e
      * @returns {undefined|boolean}
      */
@@ -1209,6 +1344,7 @@ class WebHotkeys {
         if (this._destroyed) {
             return
         }
+        this._yielded = null
         if (this._recording) {
             return // `record` is capturing the keystroke; even Escape and F1 belong to it
         }
@@ -1230,21 +1366,69 @@ class WebHotkeys {
         // an input field has precedence over shorcuts
         // Ex: arrow hotkeys must not work, these control text caret
         const typing = this._isTextContext(e, active)
+        const fired = this._dispatch(e, active, typing ? "typing" : "normal")
+        if (typing && !fired && e.key === "Escape") {
+            // The field gets the Escape first; unless it uses it, the hotkeys get it afterwards.
+            this._yielded = { event: e, field: active }
+        }
+        return fired
+    }
+
+    /**
+     * The keydown listener, bubble phase on the window. Gives the hotkeys the Escape the capture phase
+     * left to a text field - when nothing on the way used it (neither called `preventDefault`,
+     * nor stopped the propagation, in which case we would not be reached at all).
+     *
+     * Why only Escape: it has no default action in a text field, so the hotkey's `preventDefault`
+     * spoils nothing here. Enter inserts a line or submits a form, so it is left to the field entirely.
+     * @param {KeyEvent} e
+     * @returns {undefined|boolean}
+     */
+    _fallback(e) {
+        const yielded = this._yielded
+        if (!yielded || yielded.event !== e) {
+            return
+        }
+        this._yielded = null
+        if (this._destroyed || e.defaultPrevented) {
+            return
+        }
+        // Not re-checked against the current focus: the field may have blurred itself meanwhile.
+        const { field } = yielded
+        if (field.tagName === "INPUT" && field.type === "search" && field.value) {
+            return // the browser clears the search field only after the event, our preventDefault would stop it
+        }
+        return this._dispatch(e, this.activeElement(), "fallback")
+    }
+
+    /**
+     * Find and fire the hotkey of the keystroke.
+     * @param {KeyEvent} e
+     * @param {?HTMLElement} active
+     * @param {string} mode 'normal'; 'typing' when the focused element owns the key (only `inInput` hotkeys
+     *  are tried); 'fallback' when the hotkeys get an Escape a text field did not use (the `inInput` ones
+     *  were tried already).
+     * @returns {undefined|boolean} The hotkey fired.
+     */
+    _dispatch(e, active, mode) {
+        const typing = mode === "typing"
         const now = Date.now()
+        const modal = this._modal()
+        const admits = hotkey => this._admits(hotkey, active, modal)
 
         for (const hotkey of this._candidates(e)) {
-            if (typing && !hotkey.allowInput) {
+            if (typing ? !hotkey.allowInput : mode === "fallback" && hotkey.allowInput) {
                 continue
             }
             if (hotkey.sequence.length > 1 && !this._matchesSequence(hotkey, now)) {
                 continue // the preceding keystrokes were something else
             }
-            if (hotkey.sequence.length === 1 && this._matchesPrefix(e, now)) {
+            if (hotkey.sequence.length === 1 && admits(hotkey) && this._matchesPrefix(e, now, admits)) {
                 this._deferPlainHotkey(hotkey, e)
                 continue // let the code below swallow the key and wait to see if the sequence completes
             }
 
-            if (this._fireHotkey(hotkey, e)) {
+            if (this._fireHotkey(hotkey, e, modal)) {
                 this._settleDeferred(false) // a hotkey just fired (likely the sequence this deferred one shadows) - drop it
                 return true
             }
@@ -1257,7 +1441,7 @@ class WebHotkeys {
         while (this._buffer.length && (this._buffer.length > 8 || now - this._buffer[0].time > this.options.sequenceTimeout)) {
             this._buffer.shift()
         }
-        if (this._pendingSequence(now)) {
+        if (this._pendingSequence(now, admits)) {
             e.preventDefault?.() // ex: 'g' of the 'g i' sequence must not scroll the page
             e.stopPropagation?.()
             return
@@ -1308,10 +1492,16 @@ class WebHotkeys {
      * @param {Key|KeyEvent} hotkey Ex: 'Ctrl+j' or a sequence 'g i' or a KeyEvent-like object.
      */
     simulate(hotkey) {
-        if (hotkey.constructor === String) {
-            return this._parseSequence(hotkey).map(event => this._trigger(completeSimulatedEvent(event))).pop()
+        const run = event => {
+            event = completeSimulatedEvent(event)
+            const fired = this._trigger(event)
+            // A crafted event is never dispatched, so nothing would reach the bubble phase - do it here.
+            return this._yielded?.event === event ? this._fallback(event) : fired
         }
-        return this._trigger(completeSimulatedEvent(hotkey))
+        if (hotkey.constructor === String) {
+            return this._parseSequence(hotkey).map(run).pop()
+        }
+        return run(hotkey)
     }
 
     //
@@ -2073,6 +2263,15 @@ function pickModifiers(e) {
 /** Case insensitive comparison of the `key` values. */
 function keyEquals(a, b) {
     return a === b || (a?.length === 1 && b?.length === 1 && a.toLowerCase() === b.toLowerCase())
+}
+
+/**
+ * Would a keystroke edit the element? A text field or a contenteditable (inherited, or 'plaintext-only' too).
+ * @param {HTMLElement} el
+ * @returns {boolean}
+ */
+function isEditable(el) {
+    return isTextInput(el) || !!el.isContentEditable || el.contentEditable === "true"
 }
 
 /**

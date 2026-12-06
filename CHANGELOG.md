@@ -1,3 +1,13 @@
+# 2.0.0 (unreleased)
+feat!: Escape in a text field or a contenteditable goes to the field first. A hotkey fires as a fallback, once the event bubbled to the `window` and nobody called `preventDefault` or stopped the propagation; a search field holding a text keeps its Escape. A hotkey with `{inInput: true}` still wins over the field, in the capture phase.
+feat!: Enter and Space belong to a focused control the way the browser handles them: both to a button, a `summary` and an input button, Enter to a link, Space to a checkbox or a radio. Only a hotkey with `{inInput: true}` takes them over.
+feat!: modal mode, the `modal` option (default `'dialog:modal, [aria-modal=true]'`, `null` turns it off): while a modal window is visible, only the hotkeys within it fire (their element or scope lies within); any other key goes to the modal natively.
+feat!: a hotkey with a scope beats a scope-less one on the same combination, whatever the order of grabbing, enabling or rebinding. The order is now: longer sequence, explicit numpad code, scope, most recent.
+feat: `const release = wh.suspend(except)` silences the hotkeys until released, without disabling them, so their state and order are kept. The calls nest; `except` lets groups or hotkeys through. `wh.suspended` tells whether a suspension is pending.
+fix: a contenteditable is detected by `isContentEditable` (an inherited editability and `plaintext-only` count as typing too).
+fix: a hotkey on a named key whose `key` equals its `code` (`Escape`, `Enter`...) was tried twice when an earlier one returned `false`.
+fix: a scope function created in another realm (an iframe) was not recognized as a function.
+
 # 1.1.1 (2026-10-06)
 fix: `grid()` lost its place when the focus was on an element inside a cell (a checkbox, a slider): an arrow pressed there jumped to the very first cell. With the default `current: ':focus'`, the cell holding the focus counts as the current one.
 fix: a focused range input (slider) keeps Left/Right/Home/End to move its thumb - a grid or any other arrow hotkey used to take them. Up/Down stay hotkeys, so a grid can still leave the cell.

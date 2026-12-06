@@ -1,5 +1,30 @@
 # Migration
 
+## 1.x to 2.0.0
+
+The keys now go where the browser would send them, before a hotkey gets them. The API is unchanged
+(it only grew), but these defaults changed:
+
+* **Escape in a text field** goes to the field first; a hotkey fires afterwards, only if the field did
+  not use the key (`preventDefault()` or stopping the propagation). A search field holding a text keeps
+  its Escape to clear itself. Grab the hotkey with `{inInput: true}` to win over the field as before.
+  See [Escape in a text field](hotkeys.md#escape-in-a-text-field).
+* **Enter and Space on a focused control** belong to it: Enter and Space press a focused button or
+  `summary`, Enter follows a focused link, Space ticks a focused checkbox or radio. `{inInput: true}`
+  takes the key over. If your toolbar buttons should not keep the focus after a mouse click, see the
+  [tip](hotkeys.md#method-grab).
+* **Modal mode** (the new [`modal`](options.md#modal) option): while a `<dialog>` opened by
+  `showModal()` or an `[aria-modal=true]` element is visible, only the hotkeys within it fire. Set
+  `{modal: null}` for the old behaviour.
+* **A scoped hotkey beats a scope-less one** on the same combination, whatever the order of grabbing
+  (it used to be the most recently grabbed or enabled one). See [Which hotkey wins](hotkeys.md#which-hotkey-wins).
+* A `contenteditable` is detected by `isContentEditable`, so an inherited editability and
+  `contenteditable="plaintext-only"` count as typing too.
+
+New: [`wh.suspend()`](hotkeys.md#method-suspend) silences the hotkeys until released, without
+touching their enabled state or order - replace any hand-written "disable everything, enable it back"
+code with it.
+
 ## 0.9.0 to 1.0.0
 
 Two defaults changed:

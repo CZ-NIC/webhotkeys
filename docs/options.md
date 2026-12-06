@@ -15,6 +15,7 @@ The constructor (and `setOptions`) accepts an options object:
 | [onMiss](#onmiss) | function| undefined | Called when a keystroke matched no hotkey, receives `(event)`. Handy for debugging. |
 | [inHidden](#inhidden) | boolean | false | Let a hotkey fire even when its linked element is hidden. Overridable per hotkey. |
 | [ignore](#ignore) | `string\|function` | null | Selector or `callback(activeElement, event)`. While it matches, no hotkey fires at all. |
+| [modal](#modal) | `?string` | `'dialog:modal, [aria-modal=true]'` | Selector of the modal windows. While one is visible, only the hotkeys within it fire. `null` turns it off. |
 | sequenceTimeout | number | 1000 | Milliseconds a key sequence (`'g i'`) may be spread over. Also the pause that commits a combination recorded in the help dialog. |
 | [remap](#remap-onremap) | `boolean\|string` | true | The F1 dialog lets the user click a combination and press their own. A string is used as the `localStorage` key (`true` means `webhotkeys.remap`), `false` turns the editing off. |
 | [onRemap](#remap-onremap) | function| undefined | Called with the whole remapping whenever the user changes a combination. Ex: store it on your server. |
@@ -62,6 +63,21 @@ suspend every hotkey while a third-party widget (a rich text editor, a game canv
 ```javascript
 const wh = new WebHotkeys({ ignore: "#rich-editor, [data-no-hotkeys]" })
 ```
+
+## `modal`
+
+Selector of the modal windows, `dialog:modal, [aria-modal=true]` by default. While one of them is
+visible, only the hotkeys within it fire (their element or their scope lies within the modal); any
+other key goes to the modal natively. See [Modal windows](hotkeys.md#modal-windows).
+
+```javascript
+const wh = new WebHotkeys({ modal: "dialog:modal, [aria-modal=true], .ZebraDialogBackdrop" })
+const wh = new WebHotkeys({ modal: null }) // the hotkeys outside a modal keep firing
+```
+
+The selector may match a backdrop that does not contain the dialog itself - then no hotkey fires at
+all while it is shown. To silence the hotkeys programmatically instead, see
+[`suspend`](hotkeys.md#method-suspend).
 
 ## `onMiss`
 

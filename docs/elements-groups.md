@@ -24,7 +24,7 @@ Unlike `disable`, this forgets the hotkey for good – it disappears from its gr
 
 ### Property `allowInput`
 
-By default a hotkey does not fire while the user is typing into an input or a `contenteditable` (see the [text guard](hotkeys.md#method-grab)). Pass `{inInput: true}` as the [`grab`](hotkeys.md#method-grab) scope parameter to opt a hotkey out of the rule, or set the property directly:
+By default a hotkey does not fire while the user is typing into an input or a `contenteditable`, nor on the keys a focused control handles itself (Enter on a button, Space on a checkbox... see the [text guard](hotkeys.md#method-grab)); an Escape typed in a field reaches it only [as a fallback](hotkeys.md#escape-in-a-text-field). Pass `{inInput: true}` as the [`grab`](hotkeys.md#method-grab) scope parameter to opt a hotkey out of the rule, or set the property directly:
 
 ```javascript
 wh.grab("Escape", "Close", close, { inInput: true })

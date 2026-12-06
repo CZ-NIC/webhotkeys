@@ -252,7 +252,7 @@ test('simulate() fills in the missing key/code, so a text field blocks it like a
     wh.simulate("ArrowDown")
     wh.simulate("Enter")
     sandbox.document.activeElement = null
-    assert.deepStrictEqual(hits, ["escape"], "ArrowDown/Enter are text editing keys, Escape is not")
+    assert.deepStrictEqual(hits, ["escape"], "ArrowDown/Enter are text editing keys, Escape falls back to the hotkey")
 })
 
 //
