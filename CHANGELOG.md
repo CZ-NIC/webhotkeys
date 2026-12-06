@@ -1,4 +1,4 @@
-# 2.0.0 (unreleased)
+# 2.0.0 (2026-12-06)
 feat!: Escape in a text field or a contenteditable goes to the field first. A hotkey fires as a fallback, once the event bubbled to the `window` and nobody called `preventDefault` or stopped the propagation; a search field holding a text keeps its Escape. A hotkey with `{inInput: true}` still wins over the field, in the capture phase.
 feat!: Enter and Space belong to a focused control the way the browser handles them: both to a button, a `summary` and an input button, Enter to a link, Space to a checkbox or a radio. Only a hotkey with `{inInput: true}` takes them over.
 feat!: modal mode, the `modal` option (default `'dialog:modal, [aria-modal=true]'`, `null` turns it off): while a modal window is visible, only the hotkeys within it fire (their element or scope lies within); any other key goes to the modal natively.
