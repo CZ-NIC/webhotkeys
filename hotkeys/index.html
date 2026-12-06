@@ -1,0 +1,956 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cz-nic.github.io/webhotkeys/hotkeys/">
+      
+      
+        <link rel="prev" href="../options/">
+      
+      
+        <link rel="next" href="../layouts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Hotkeys - WebHotkeys</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hotkeys" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="WebHotkeys" class="md-header__button md-logo" aria-label="WebHotkeys" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WebHotkeys
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hotkeys
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CZ-NIC/webhotkeys" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CZ-NIC/webhotkeys
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="WebHotkeys" class="md-nav__button md-logo" aria-label="WebHotkeys" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    WebHotkeys
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CZ-NIC/webhotkeys" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CZ-NIC/webhotkeys
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotkeys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#method-grab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method grab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escape-in-a-text-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape in a text field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-hotkey-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which hotkey wins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modal-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modal windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-suspend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method suspend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method group
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard layouts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../elements-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Elements & groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../help-remapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help & remapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    List helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#method-grab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method grab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escape-in-a-text-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape in a text field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-hotkey-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which hotkey wins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modal-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modal windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-suspend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method suspend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method group
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hotkeys">Hotkeys</h1>
+<h2 id="method-grab">Method <code>grab</code></h2>
+<p><em>return <a href="../elements-groups/#hotkey-object">Hotkey</a></em></p>
+<p>Start listening to a hotkey. Specify hint and callback to be triggered on hit. Returns a
+<a href="../elements-groups/#hotkey-object"><code>Hotkey</code></a> object. It accepts following parameters:</p>
+<ul>
+<li>
+<p><code>hotkey</code> (<code>string</code>)
+    Key combination to be grabbed. Either use any <code>code</code> value https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values of the event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Digit1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Digit1 key (whatever keyboard layout) hit"</span><span class="p">))</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Alt+ArrowDown"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Alt+ArrowDown hit"</span><span class="p">))</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"KeyF"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Litter f hit (specified by the `code` property)"</span><span class="p">))</span>
+</code></pre></div>
+<p>Or use any <code>key</code> value
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Number 1 hit"</span><span class="p">))</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"+"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Plus sign hit"</span><span class="p">))</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"?"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Question mark hit (you don't have to mention shift in the hotkey)"</span><span class="p">))</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Alt++"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Plus sign with the Alt hit"</span><span class="p">))</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"f"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hint"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"Letter f hit (specified by the `key` property)"</span><span class="p">))</span>
+</code></pre></div></p>
+<p>If you define both <code>code</code> and <code>key</code>, the <code>code</code> takes precedence, and then the last one defined takes precedence.</p>
+<p>Handling conflicts: If multiple hotkeys share a combination, only one of them is executed (unless it returns <code>false</code>, in which case the next one is tried). We skip hotkeys that are not in the correct scope or whose underlying element is disabled or hidden. Use <a href="../debugging/#method-getconflicts"><code>getConflicts</code></a> or the <a href="../options/#warnconflicts"><code>warnConflicts</code></a> option to spot the duplicates. See <a href="#which-hotkey-wins">Which hotkey wins</a> for the order they are tried in.</p>
+<p>Possible modifiers are: <code>Alt</code>, <code>Shift</code>, <code>Ctrl</code> (<code>Control</code>), <code>Meta</code> (<code>Cmd</code>) and <code>Mod</code>.</p>
+<p><code>Mod</code> is the "the usual one" modifier – it becomes <code>Meta</code> (⌘) on a Mac and <code>Ctrl</code> anywhere else, so a single definition fits every platform:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Mod+s"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Save"</span><span class="p">,</span><span class="w"> </span><span class="nx">save</span><span class="p">)</span><span class="w"> </span><span class="c1">// Ctrl+s on Linux/Windows, Cmd+s on a Mac</span>
+</code></pre></div>
+<p>On a Mac, the hints are rendered with the Apple symbols (<code>⌘⇧k</code>). Set the <code>mac</code> option to <code>false</code> (or <code>true</code>) to override the autodetection.</p>
+<p>These friendlier spellings are accepted too: <code>Return</code> (= <code>Enter</code>), <code>Esc</code>, <code>Del</code>, <code>Ins</code>, <code>Up</code>, <code>Down</code>, <code>Left</code>, <code>Right</code>, <code>PgUp</code>, <code>PgDown</code>.</p>
+<p><strong>Sequences.</strong> Separate the combinations by a space and the hotkey only fires when they are typed one after another (within <code>sequenceTimeout</code>, one second by default). The prefix key is swallowed while the sequence is pending, so it does not leak to the page.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"g i"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Go to issues"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">location</span><span class="p">.</span><span class="nx">assign</span><span class="p">(</span><span class="s2">"/issues"</span><span class="p">))</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Ctrl+k Ctrl+s"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Keyboard settings"</span><span class="p">,</span><span class="w"> </span><span class="nx">openSettings</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Shift Shift"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Search everywhere"</span><span class="p">,</span><span class="w"> </span><span class="nx">openSearch</span><span class="p">)</span><span class="w"> </span><span class="c1">// a lone modifier tapped twice</span>
+</code></pre></div>
+<p>A sequence beats a plain hotkey ending with the same key – <code>i</code> still works on its own, <code>g i</code> wins when <code>g</code> preceded it.</p>
+<p>A plain hotkey starting with the same key as a sequence is held back for <code>sequenceTimeout</code>, in case the sequence is what the user is actually typing – grab both <code>g</code> and <code>g i</code> and pressing <code>g</code> alone still fires the plain hotkey, just after that short delay; pressing <code>g</code> then <code>i</code> fires the sequence instead, with no delay perceptible for <code>g i</code> itself.</p>
+<p><strong>Keyboard layouts.</strong> A multi-character name is a <code>code</code> (a physical key, layout independent), a single character is a <code>key</code> (the character produced, layout dependent) – see <a href="../layouts/">Keyboard layouts</a>.</p>
+<p><strong>The numeric keypad</strong> falls back to the main row: a hotkey grabbed as <code>Digit1</code> or <code>Enter</code> fires from <code>Numpad1</code> / <code>NumpadEnter</code> as well, unless another hotkey claims the numpad code explicitly.</p>
+<p><strong>Text-input guard.</strong> We try to determine whether a hotkey should not be triggered - for example, when pressing keys like <code>a</code> or <code>Delete</code> inside an <code>&lt;input&gt;</code> field, which wouldn't make sense. This guards plain letter keys, text-navigation keys (arrows, Home/End, Delete, Backspace) and Enter/Tab while focus is inside a form field or <code>contenteditable</code>. Function keys (<code>F2</code>, ...) and <code>Ctrl</code>/<code>Alt</code>/<code>Meta</code> combinations are <strong>not</strong> guarded - they still fire inside a text field. <code>Escape</code> goes to the field first, see <a href="#escape-in-a-text-field">Escape in a text field</a>.</p>
+<p><strong>A focused control keeps its keys.</strong> Enter and Space (without Ctrl, Alt, Meta) belong to the focused element the way the browser handles them natively:</p>
+<table>
+<thead>
+<tr>
+<th>Focused element</th>
+<th>Enter</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code>, <code>summary</code>, <code>input[type=button\|submit\|reset]</code></td>
+<td>the element</td>
+<td>the element</td>
+</tr>
+<tr>
+<td><code>a[href]</code></td>
+<td>the element</td>
+<td>the hotkey (Space on a link merely scrolls the page)</td>
+</tr>
+<tr>
+<td><code>input[type=checkbox\|radio]</code></td>
+<td>the hotkey</td>
+<td>the element</td>
+</tr>
+</tbody>
+</table>
+<p>A focused range input (a slider) keeps Left/Right/Home/End to move its thumb; Up/Down and letters stay hotkeys.</p>
+<p><code>{inInput: true}</code> means "this hotkey wins even over the focused element" - over a text field and over a focused control alike. (For Space it is hardly usable: the hotkey would fire when typing a space into a field as well.)</p>
+<p>Tip: a toolbar whose buttons should not keep the focus after a mouse click (so that Enter goes on triggering the page hotkey instead of pressing the last clicked button again) prevents the focus on <code>mousedown</code>: <code>button.addEventListener("mousedown", e =&gt; e.preventDefault())</code>. The keyboard users reaching the button by Tab still press it by Enter or Space.</p>
+<p>Some special hotkeys like <code>Ctrl+PageDown</code> will likely never be passed to the webpage and therefore do not function.
+* <code>hint</code> (<code>string</code>): Text shown in the help dialog and hint badges.
+* <code>action</code> (<code>{string|HTMLElement|Function}</code>): What will happen on hotkey trigger.
+ *  If action returns false, hotkey will be treated as non-existent and event will propagate further.
+ *  If action is a HTMLElement or its string selector, its click or focus method (form elements) is invoked instead.
+* <code>scope</code> (<code>{HTMLElement|string|Function}|{scope, inInput, inHidden, group}</code>): Scope within the hotkey is allowed to be launched, or an options object.
+ *  The scope can be an HTMLElement that the active element is being search under when the hotkey triggers.
+ *  The scope can an HTMLElement selector, does not have to exist at the shorcut definition time.
+ *  The scope can be a function, resolved at the keystroke time. True means the scope matches. That way, you can implement negative scope.
+ *  (Ex: down arrow should work unless there is DialogOverlay in the document root.)
+ *  Pass <code>{scope, inInput: true}</code> instead to fire the hotkey even while the user is typing into an
+    input or a contenteditable (ex: arrow keys navigating a combobox's suggestion list):
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"ArrowDown"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Next suggestion"</span><span class="p">,</span><span class="w"> </span><span class="nx">next</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">scope</span><span class="o">:</span><span class="w"> </span><span class="s2">"#combo"</span><span class="p">,</span><span class="w"> </span><span class="nx">inInput</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+ *  <code>group</code> adds the hotkey to a named <a href="../elements-groups/#hotkeygroup-object"><code>HotkeyGroup</code></a>, same as passing it through <code>wh.group(name, [[...]])</code>:
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Escape"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Close"</span><span class="p">,</span><span class="w"> </span><span class="nx">close</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">group</span><span class="o">:</span><span class="w"> </span><span class="s2">"Dialog"</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div></p>
+</li>
+</ul>
+<h2 id="escape-in-a-text-field">Escape in a text field</h2>
+<p>Escape in a text field or a <code>contenteditable</code> (without Ctrl, Alt, Meta) belongs to the field first -
+a command palette closing, an inline editor cancelling, a search field clearing itself. The hotkey
+gets it as a fallback, once the event has bubbled up to the <code>window</code>, provided nobody on the way
+called <code>preventDefault()</code> or stopped the propagation:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">grab</span><span class="p">(</span><span class="s2">"Escape"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Close the panel"</span><span class="p">,</span><span class="w"> </span><span class="nx">closePanel</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1">// A field without an Escape handler: the panel closes.</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1">// A field handling Escape itself (and calling preventDefault/stopPropagation): only the field reacts.</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nx">input</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"keydown"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"Escape"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">suggestions</span><span class="p">.</span><span class="nx">open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="nx">suggestions</span><span class="p">.</span><span class="nx">close</span><span class="p">()</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">()</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">})</span>
+</code></pre></div>
+<ul>
+<li>A <strong>search field</strong> (<code>input[type=search]</code>) holding a text keeps its Escape (the browser clears it
+  only after the event, the hotkey would prevent that); the next Escape in the empty field fires the hotkey.</li>
+<li>A field blurring itself in its own handler still lets the hotkey fire afterwards.</li>
+<li>A hotkey grabbed with <code>{inInput: true}</code> fires right away, in the capture phase, before the field
+  sees the key - it wins over the field's own handler.</li>
+<li><code>wh.simulate("Escape")</code> with the focus in a field runs the fallback immediately.</li>
+</ul>
+<p>Mind the consequences: Escape typed in a field fires the hotkey only after the page's own
+bubble-phase handlers, and a widget stopping the propagation of every key blocks the global Escape
+from within. Grab such a hotkey with <code>{inInput: true}</code> if it must win.</p>
+<p>Only Escape gets this fallback, because only Escape has no default action in a text field. Enter
+inserts a line or submits a form - the hotkey's <code>preventDefault</code> would break it - so Enter is left to
+the field entirely. (A <code>&lt;dialog&gt;</code> closes by Escape natively too; the <a href="#modal-windows">modal mode</a> keeps
+the hotkeys outside the dialog from taking it.)</p>
+<h2 id="which-hotkey-wins">Which hotkey wins</h2>
+<p>Several hotkeys may sit on the same combination. They are tried in this order, until one fires:</p>
+<ol>
+<li>A longer <strong>sequence</strong> before a plain hotkey (<code>g i</code> beats <code>i</code>).</li>
+<li>An explicit numpad hotkey before one reached through the <a href="#method-grab">numpad fallback</a>.</li>
+<li>A hotkey with a <strong>scope</strong> before a scope-less one - the more specific wins, whatever the order of grabbing.
+   An <code>ArrowDown</code> of a <a href="../list/">list</a> scoped to <code>.list</code> keeps working while the focus is in the list,
+   even though a global <code>ArrowDown</code> has been grabbed later. Outside the scope the global one fires.</li>
+<li>The most <strong>recent</strong> one first. The hotkeys form a stack of layers: open a panel grabbing Escape and its
+   Escape wins; disable it and the previous one is back.<ul>
+<li><code>enable()</code> on an already enabled hotkey does not change the order.</li>
+<li>Enabling a disabled hotkey again, <code>rebind</code> (the user remapping in the help dialog included) and
+  re-inserting a <code>[data-hotkey]</code> element into the DOM move the hotkey to the front.</li>
+</ul>
+</li>
+</ol>
+<p>A hotkey is skipped (and the next one tried) when its action returns <code>false</code>, when it is out of its
+scope, or when its element is disabled or hidden. So a global hotkey losing to a scoped one on the same
+key (ex: the Escape of a focus-less popover over a scoped list) is reached by having the scoped action
+return <code>false</code>, or by a scope function.</p>
+<h2 id="modal-windows">Modal windows</h2>
+<p>While a modal window is visible, only the hotkeys <strong>within</strong> it fire; any other key goes to the modal
+natively (Escape and Enter close or confirm a <code>&lt;dialog&gt;</code> as usual). The <a href="../options/#modal"><code>modal</code></a>
+option is the selector of the modal windows, <code>dialog:modal, [aria-modal=true]</code> by default. Add your own:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">wh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebHotkeys</span><span class="p">({</span><span class="w"> </span><span class="nx">modal</span><span class="o">:</span><span class="w"> </span><span class="s2">"dialog:modal, [aria-modal=true], .my-dialog-backdrop"</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+<p>A hotkey is within the modal when its element lies within, or its scope does (a scope function cannot
+tell, so it counts when the focus is within the modal). A plain callback hotkey without a scope never
+fires while a modal is shown. A hidden element matching the selector does not count. <code>modal: null</code>
+turns the mode off.</p>
+<h2 id="method-suspend">Method <code>suspend</code></h2>
+<p><em>return <code>function</code> release</em></p>
+<p>Silence every hotkey until the returned function is called - ex. while the application shows a dialog
+the <code>modal</code> selector cannot recognize. Nothing gets disabled: the hotkeys keep their enabled state
+(including whatever got enabled or disabled meanwhile) and their <a href="#which-hotkey-wins">order</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">release</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wh</span><span class="p">.</span><span class="nx">suspend</span><span class="p">()</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c1">// ...</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nx">release</span><span class="p">()</span>
+</code></pre></div>
+<p>The calls nest - the hotkeys come back with the last pending <code>release()</code>, so two independent parts of
+the application may suspend the hotkeys without restoring them for each other. Calling <code>release</code> twice
+does nothing. <code>wh.suspended</code> tells whether some suspension is pending.</p>
+<p>Pass what keeps working: a group name (resolved at the keystroke time, so the group may be populated
+later), a <a href="../elements-groups/#hotkeygroup-object"><code>HotkeyGroup</code></a>, a single hotkey, or a list of them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">release</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wh</span><span class="p">.</span><span class="nx">suspend</span><span class="p">(</span><span class="s2">"Dialog"</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">release</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wh</span><span class="p">.</span><span class="nx">suspend</span><span class="p">([</span><span class="nx">wh</span><span class="p">.</span><span class="nx">group</span><span class="p">(</span><span class="s2">"Dialog"</span><span class="p">),</span><span class="w"> </span><span class="nx">closeHotkey</span><span class="p">])</span>
+</code></pre></div>
+<h2 id="method-group">Method <code>group</code></h2>
+<p><em>return <a href="../elements-groups/#hotkeygroup-object">HotkeyGroup</a></em></p>
+<p>Grab multiple hotkeys at once. Returns a <code>HotkeyGroup</code> that you may call methods <code>enable</code>, <code>disable</code>, <code>toggle(enable=null)</code> on.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// name, definitions (grab method parameters as a list)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">general</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wh</span><span class="p">.</span><span class="nx">group</span><span class="p">(</span><span class="s2">"General hotkeys"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="p">[</span><span class="s2">"n"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Next"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">nextFrame</span><span class="p">()],</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="p">[</span><span class="s2">"p"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Prev"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">previousFrame</span><span class="p">()],</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">])</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="nx">general</span><span class="p">.</span><span class="nx">disable</span><span class="p">()</span><span class="w"> </span><span class="c1">// disable all hotkeys</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="nx">general</span><span class="p">.</span><span class="nx">toggle</span><span class="p">()</span><span class="w"> </span><span class="c1">// re-enable them</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nx">general</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="c1">// re-disable them</span>
+</code></pre></div>
+<p>Alternatively, you can set the group in the DOM. If not changed by <code>groupAttribute</code>), use the <code>[data-hotkey-group]</code> attribute either on the element or on any of its ancestors:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"..."</span> <span class="na">data-hotkey</span><span class="o">=</span><span class="s">"Alt+1"</span> <span class="na">data-hotkey-group</span><span class="o">=</span><span class="s">"Global shortcuts"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Go to an example link 1"</span><span class="p">&gt;</span>link 1<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-hotkey-group</span><span class="o">=</span><span class="s">"Global shortcuts"</span><span class="p">&gt;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"..."</span> <span class="na">data-hotkey</span><span class="o">=</span><span class="s">"Alt+2"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Go to an example link 2"</span><span class="p">&gt;</span>link 2<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Such group can be accessed via the method <code>group</code> too:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">wh</span><span class="p">.</span><span class="nx">group</span><span class="p">(</span><span class="s2">"Global shortcuts"</span><span class="p">).</span><span class="nx">disable</span><span class="p">()</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
